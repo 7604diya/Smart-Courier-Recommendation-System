@@ -1,94 +1,122 @@
-Smart Courier Recommendation System
+# Smart Courier Recommendation & AI Shipment Intelligence System
 
-Overview
+## Project Overview
 
-The Smart Courier Recommendation System is a machine learning-based application that recommends the most suitable courier partner for a shipment based on delivery characteristics. The system predicts delivery cost and processing time for multiple courier partners and ranks them to recommend the best available option.
+The Smart Courier Recommendation & AI Shipment Intelligence System is an AI-powered logistics application that predicts delivery cost and processing time using Machine Learning models and recommends the most suitable courier partner for a shipment.
 
-The project consists of two applications:
+The application also integrates a Large Language Model (LLM) to provide shipment risk analysis, logistics recommendations, and cost optimization suggestions.
 
-- A Flask web application for courier recommendation.
-- A Streamlit dashboard for interactive visualization and analysis of courier performance.
+---
 
-Objectives
+## Features
 
-The primary objectives of this project are:
+- Delivery Cost Prediction using Machine Learning
+- Shipment Processing Time Prediction
+- Smart Courier Recommendation Engine
+- Courier Performance Scoring
+- Interactive Delivery Route Visualization
+- AI Shipment Intelligence
+- Shipment Risk Analysis
+- Packaging Recommendations
+- Cost Optimization Suggestions
+- Courier Rankings
+- Download Courier Rankings as CSV
+- Interactive Analytics Dashboard using Streamlit
 
-- Predict delivery cost using machine learning.
-- Predict courier processing time.
-- Compare multiple courier partners for the same shipment.
-- Recommend the best courier based on predicted performance.
-- Provide an interactive dashboard for business analysis.
+---
 
-Features
+## Machine Learning Models
 
-- Delivery cost prediction
-- Processing time prediction
-- Courier partner comparison
-- Performance score calculation
-- Automated courier recommendation
-- Interactive Streamlit dashboard
-- Delivery route visualization using Leaflet maps
-- Interactive charts using Plotly
+| Model | Purpose |
+|--------|---------|
+| XGBoost Regressor | Delivery Cost Prediction |
+| XGBoost Regressor | Processing Time Prediction |
 
-Machine Learning Models
+---
 
-The system uses supervised machine learning models trained on courier shipment data.
+## AI Shipment Intelligence
 
-Models included:
+The system integrates Groq Llama 3.3 to analyze shipment details and provide intelligent logistics insights.
 
-- Delivery Cost Prediction Model
-- Processing Time Prediction Model
+The AI considers:
 
-The trained models are stored using Joblib and are loaded during application execution.
+- Courier Partner
+- Predicted Delivery Cost
+- Predicted Processing Time
+- Package Type
+- Package Weight
+- Distance
+- Weather Condition
+- Vehicle Type
 
-Technology Stack
+The AI generates:
 
-Programming Language
+- Overall Shipment Risk
+- Potential Delivery Risks
+- Packaging Recommendations
+- Cost Optimization Suggestions
 
+---
+
+## Technology Stack
+
+### Frontend
+
+- HTML
+- CSS
+- JavaScript
+- Leaflet.js
+
+### Backend
+
+- Flask
 - Python
 
-Machine Learning
+### Machine Learning
 
 - XGBoost
 - Scikit-learn
-- Joblib
-- NumPy
 - Pandas
+- NumPy
 
-Web Framework
+### AI
 
-- Flask
+- Groq API
+- Llama 3.3 70B Versatile
 
-Dashboard
+### Dashboard
 
 - Streamlit
-
-Visualization
-
 - Plotly
 
-Maps
+---
 
-- Leaflet
-- OpenStreetMap
+## Project Structure
 
-Project Structure
-
-Smart-Courier-Recommendation-System
+```
+Smart-Courier-Recommendation-System/
 │
 ├── app.py
 ├── dashboard.py
-├── models
-│   ├── delivery_cost_model.pkl
-│   ├── delivery_time_model.pkl
-│   └── label_encoders.pkl
-│
-├── templates
-├── static
+├── ai_risk.py
 ├── requirements.txt
+│
+├── models/
+│   ├── cost_model.pkl
+│   ├── time_model.pkl
+│
+├── templates/
+│   ├── index.html
+│   ├── results.html
+│
+├── static/
+│
 └── README.md
+```
 
-Installation
+---
+
+## Installation
 
 Clone the repository
 
@@ -96,56 +124,94 @@ Clone the repository
 git clone https://github.com/7604diya/Smart-Courier-Recommendation-System.git
 ```
 
-Navigate to the project directory
+Move to the project directory
 
 ```bash
 cd Smart-Courier-Recommendation-System
 ```
 
-Install the required packages
+Install the required dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Running the Application
+Set your Groq API Key
 
-Run the Flask application
+### Windows
+
+```bash
+setx GROQ_API_KEY "YOUR_API_KEY"
+```
+
+### Linux/macOS
+
+```bash
+export GROQ_API_KEY="YOUR_API_KEY"
+```
+
+---
+
+## Running the Application
+
+### Flask Application
 
 ```bash
 python app.py
 ```
 
-Run the Streamlit dashboard
+Open:
+
+```
+http://127.0.0.1:5000
+```
+
+### Streamlit Dashboard
 
 ```bash
 streamlit run dashboard.py
 ```
 
-Dashboard
+---
 
-The Streamlit dashboard provides:
+## Dashboard
 
-- Best courier recommendation
-- Predicted delivery cost
-- Estimated processing time
-- Courier ranking table
-- Cost comparison
-- Processing time comparison
-- Delivery route visualization
+The analytics dashboard includes:
 
-Future Enhancements
+- Courier Performance Analysis
+- Delivery Cost Distribution
+- Processing Time Analysis
+- Weather Analysis
+- Vehicle Distribution
+- Courier Rankings
+- CSV Report Download
 
-Possible improvements include:
+---
 
-- Real-time shipment tracking
-- Traffic-aware route optimization
-- Google Maps API integration
-- User authentication
-- Shipment history
-- Model retraining with live data
-- REST API integration
+## Future Enhancements
 
-Author
+- Real-Time Courier APIs
+- Live Shipment Tracking
+- Weather API Integration
+- Dynamic Route Optimization
+- AI Risk Score Visualization
+- Customer Chatbot
+- Cloud Deployment
 
-Diya
+---
+
+## Screenshots
+
+Add screenshots of the following pages:
+
+- Home Page
+- Courier Recommendation Page
+- AI Shipment Intelligence Popup
+- Analytics Dashboard
+
+---
+
+
+## License
+
+This project is developed for educational and portfolio purposes.
