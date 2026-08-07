@@ -2,6 +2,8 @@ from flask import Flask, render_template, request
 
 from flask import Flask, render_template
 
+from ai_risk import generate_risk_analysis
+
 import pandas as pd
 import numpy as np
 import joblib
@@ -108,6 +110,16 @@ def recommend():
     result_df = result_df.sort_values(by="Performance Score",ascending=False)
 
     best = result_df.iloc[0]
+ 
+    risk_analysis = generate_risk_analysis(
+    courier=best["Courier"],
+    cost=best["Predicted Cost"],
+    processing_time=best["Predicted Time"],
+    package_type=request.form["package_type"],
+    weight=request.form["package_weight_kg"],
+    distance=request.form["distance_km"],
+    weather=request.form["weather_condition"],
+    vehicle=request.form["vehicle_type"])
 
     recommendations = []
 
@@ -122,13 +134,20 @@ def recommend():
 
     result_df.reset_index(drop=True, inplace=True)
 
+    display_df = result_df[[
+    "Courier",
+    "Predicted Cost",
+    "Predicted Time",
+    "Performance Score",
+    "Stars"]]
+
     return render_template(
     "results.html",
     best=best,
     expected_delivery=expected_delivery,
     delivery_mode=request.form["delivery_mode"],
     recommendations=recommendations,
-    table=result_df.to_html(index=False)
+    table=display_df.to_html(index=False),risk_analysis=risk_analysis
 )
 
 if __name__ == "__main__":

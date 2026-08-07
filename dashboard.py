@@ -534,17 +534,11 @@ if predict:
 
     with col2:
 
-          st.subheader("📥 Download Report")
+         st.subheader("📥 Download Report")
 
-          csv = display_df.to_csv(index=False)
+         csv = display_df.to_csv(index=False)
 
-    st.download_button(
-        "⬇ Download Courier Rankings",
-        csv,
-        "Courier_Rankings.csv",
-        "text/csv"
-    )
-
+         st.download_button(label="⬇ Download Courier Rankings",data=csv,file_name="Courier_Rankings.csv",mime="text/csv")
 # =====================================================
 # FOOTER
 # =====================================================
